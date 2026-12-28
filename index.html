@@ -203,6 +203,7 @@
   .caja-precio .de{ color:var(--texto-suave); font-size:14px; }
   .caja-precio .de s{ color:#8894a8; }
   .caja-precio .por{ font-family:var(--serif); font-weight:900; color:var(--oro); font-size:42px; line-height:1.1; }
+  .caja-precio .usd{ color:#8ea0bb; font-size:12px; font-weight:600; margin-top:4px; letter-spacing:.02em; }
   .caja-timer{ border:1.5px solid rgba(233,195,90,.35); border-radius:14px; padding:14px; text-align:center; margin-bottom:18px; }
   .caja-timer .t1{ font-size:14px; color:var(--texto-suave); margin-bottom:8px; }
   .caja-timer .t1 b{ color:var(--oro); }
@@ -221,7 +222,7 @@
 <div class="wrap">
 
   <!-- ===== 1. ENTRADA ===== -->
-  <audio id="musica" src="audio/fondo.mp3" loop preload="auto"></audio>
+  <audio id="musica" src="audio/fondo.mp3" loop autoplay muted playsinline preload="auto"></audio>
   <section class="pantalla activa" id="p-entrada">
     <button class="son-flot btn-son" onclick="toggleSonido()" aria-label="Sonido">🔊</button>
     <p class="stg sobretitulo" style="--i:0">Edición Conmemorativa 2026</p>
@@ -310,6 +311,7 @@
       <span class="off">50% OFF</span>
       <p class="de">De <s id="p-de"></s> por solo</p>
       <p class="por" id="p-por"></p>
+      <p class="usd" id="p-usd"></p>
     </div>
     <div class="caja-timer">
       <p class="t1">⏰ Tu <b>Bono Secreto</b> expira en:</p>
@@ -357,8 +359,9 @@
 /* ===================== CONFIG — Juan, editá acá ===================== */
 const CONFIG = {
   checkoutUrl : "#",          // <-- PEGÁ acá tu link de checkout
-  precioDe    : "US$ 19,80",  // <-- precio tachado
-  precioPor   : "US$ 9,90",   // <-- precio con 50% OFF
+  precioDe    : "$33.900",    // <-- precio tachado (ARS)
+  precioPor   : "$16.900",    // <-- precio con 50% OFF (ARS)
+  precioUSD   : "≈ US$ 9,90", // <-- referencia en dólares, en chiquito
   minutos     : 5,            // <-- minutos del contador
   volumenMusica: .45,         // <-- volumen de la música de fondo (0 a 1)
   /* Opcional: misma escena con el arquero volando. Dejá "" si todavía no las tenés.
@@ -410,7 +413,7 @@ const respuestas=[], cards=[];
 function mostrar(id){ document.querySelectorAll('.pantalla').forEach(s=>s.classList.remove('activa'));
   document.getElementById(id).classList.add('activa'); window.scrollTo({top:0,behavior:'smooth'}); }
 
-function irAPreguntas(){ actual=0; respuestas.length=0; cards.length=0; pintarPregunta(); mostrar('p-preguntas'); }
+function irAPreguntas(){ musicaOn(); actual=0; respuestas.length=0; cards.length=0; pintarPregunta(); mostrar('p-preguntas'); }
 
 function volver(){
   if(actual===0){ mostrar('p-entrada'); return; }
@@ -584,6 +587,7 @@ function irAOferta(){
   box.innerHTML=certHTML(m);
   document.getElementById('p-de').textContent=CONFIG.precioDe;
   document.getElementById('p-por').textContent=CONFIG.precioPor;
+  document.getElementById('p-usd').textContent=CONFIG.precioUSD;
   document.getElementById('cta-compra').href=CONFIG.checkoutUrl;
   mostrar('p-oferta');
   aplicarNombre(box.querySelector('.cert-real'),m);
@@ -654,25 +658,41 @@ function toggleSonido(){
   sonido=!sonido;
   document.querySelectorAll('.btn-son').forEach(b=>b.textContent=sonido?'🔊':'🔇');
   if(MASTER) MASTER.gain.setTargetAtTime(sonido?1:0, AC.currentTime, .05);
-  if(MUS){ sonido ? MUS.play().catch(()=>{}) : MUS.pause(); }
+  if(MUS){ if(sonido){ MUS.muted=false; MUS.volume=CONFIG.volumenMusica; MUS.play().catch(()=>{}); } else MUS.pause(); }
 }
 
-/* ---------- música de fondo ---------- */
+/* ---------- música de fondo ----------
+   El navegador NO deja sonar audio antes de un toque. Truco: arranca en mudo
+   (eso sí está permitido) y al primer gesto vuelve al inicio y se enciende. */
 const MUS=document.getElementById('musica');
-if(MUS) MUS.volume=CONFIG.volumenMusica;
-function musicaOn(){ if(MUS && sonido) MUS.play().catch(()=>{}); }
+let musArranco=false;
+const EVS=['pointerdown','touchstart','mousedown','click','keydown'];
+function quitarEscuchas(){ EVS.forEach(e=>document.removeEventListener(e,musicaOn)); }
+function musicaOn(){
+  if(!MUS || !sonido || musArranco) return;
+  MUS.muted=false; MUS.volume=CONFIG.volumenMusica;
+  try{ if(MUS.currentTime>.4) MUS.currentTime=0; }catch(e){}
+  const p=MUS.play();
+  if(p && p.then) p.then(()=>{ musArranco=true; quitarEscuchas(); }).catch(()=>{});
+}
 function duck(on){ if(MUS) MUS.volume = on ? CONFIG.volumenMusica*.22 : CONFIG.volumenMusica; }
-/* el navegador bloquea el audio hasta el primer toque: reintenta ahí */
-musicaOn();
-['pointerdown','keydown'].forEach(ev=>window.addEventListener(ev, musicaOn, {once:true}));
-/* ruido rosa reutilizable */
+if(MUS){
+  MUS.volume=CONFIG.volumenMusica;
+  MUS.muted=true; MUS.play().catch(()=>{});
+  EVS.forEach(e=>document.addEventListener(e, musicaOn, {passive:true}));
+  MUS.addEventListener('canplay', musicaOn);
+}
+
+/* ruido rosa reutilizable: base del bombo, las palmas y el rugido */
 function ruido(seg){
-  const c=ac(); const n=Math.floor(c.sampleRate*seg);
+  const c=ac(); if(!c) return null;
+  const n=Math.floor(c.sampleRate*seg);
   const b=c.createBuffer(1,n,c.sampleRate), d=b.getChannelData(0);
   let last=0;
   for(let i=0;i<n;i++){ const w=Math.random()*2-1; last=(last+.02*w)/1.02; d[i]=last*3.5; }
   return b;
 }
+
 /* --- murmullo de hinchada --- */
 let AMB=null;
 function ambiente(on){
