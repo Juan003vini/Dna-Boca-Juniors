@@ -89,7 +89,7 @@
   /* ---------- preguntas ---------- */
   .pregunta{ font-family:var(--round); font-weight:700; font-size:clamp(25px,7.4vw,32px); line-height:1.12; text-align:center; margin-bottom:8px; }
   .subpreg{ text-align:center; color:var(--oro); font-weight:800; font-size:14.5px; margin-bottom:16px; }
-  .q-img{ width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:16px; margin-bottom:18px; box-shadow:0 14px 30px rgba(0,0,0,.45); border:1px solid rgba(233,195,90,.25); }
+  .q-img{ width:100%; height:auto; display:block; border-radius:16px; margin-bottom:18px; box-shadow:0 14px 30px rgba(0,0,0,.45); border:1px solid rgba(233,195,90,.25); }
   .opciones{ display:flex; flex-direction:column; gap:12px; }
   .opcion{ text-align:left; cursor:pointer; border:1.5px solid rgba(233,195,90,.3); background:rgba(255,255,255,.04); color:var(--texto);
     font-family:var(--sans); font-weight:700; font-size:15.5px; line-height:1.3; padding:16px 16px; border-radius:14px;
@@ -362,7 +362,7 @@ const CONFIG = {
   precioDe    : "$33.900",    // <-- precio tachado (ARS)
   precioPor   : "$16.900",    // <-- precio con 50% OFF (ARS)
   precioUSD   : "≈ US$ 9,90", // <-- referencia en dólares, en chiquito
-  minutos     : 5,            // <-- minutos del contador
+  minutos     : 12,           // <-- minutos del contador
   volumenMusica: .45,         // <-- volumen de la música de fondo (0 a 1)
   /* Opcional: misma escena con el arquero volando. Dejá "" si todavía no las tenés.
      El arquero SIEMPRE vuela al lado contrario del tiro.               */
