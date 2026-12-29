@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Tus Certificados Xeneize | Descarga</title>
+<meta name="description" content="Descargá tus 4 Certificados de Hincha Xeneize personalizados con tu nombre, listos para imprimir." />
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#07254a" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Montserrat:wght@600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
+<style>
+  /* ================================================================
+     PÁGINA DE ENTREGA — post compra.
+     La persona escribe su nombre y descarga los 4 certificados
+     en alta, sin marca de agua. Sin servidor: todo en el navegador.
+     ================================================================ */
+  :root{
+    --azul:#0a3f86; --azul-fuerte:#07254a; --azul-noche:#04152e;
+    --oro:#e9c35a; --oro-claro:#f6d97e; --oro-apagado:#b6933f;
+    --texto:#f3f1ea; --texto-suave:#b9c4d6;
+    --round:"Fredoka", system-ui, sans-serif;
+    --sans:"Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --serif:"Playfair Display", Georgia, serif;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+  body{
+    font-family:var(--sans); color:var(--texto); min-height:100dvh;
+    background:radial-gradient(130% 90% at 50% -8%, #0c4a9c 0%, var(--azul-fuerte) 44%, var(--azul-noche) 100%);
+    background-attachment:fixed; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{ width:100%; max-width:560px; margin:0 auto; padding:28px 18px 60px; }
+
+  .escudo{ width:96px; margin:0 auto 14px; display:block; filter:drop-shadow(0 7px 16px rgba(0,0,0,.5)); }
+  .tag{ text-align:center; letter-spacing:.26em; font-size:11px; font-weight:800; color:var(--oro); text-transform:uppercase; }
+  h1{ text-align:center; font-family:var(--round); font-weight:700; font-size:clamp(27px,8vw,36px); line-height:1.1; margin:10px 0 6px; }
+  h1 span{ color:var(--oro); }
+  .bajada{ text-align:center; color:var(--texto-suave); font-size:15px; line-height:1.55; margin-bottom:22px; }
+
+  .caja{ background:linear-gradient(170deg,rgba(233,195,90,.14),rgba(233,195,90,.04));
+    border:1.5px solid rgba(233,195,90,.35); border-radius:16px; padding:20px 18px; margin-bottom:24px; }
+  .caja h2{ font-family:var(--round); font-weight:600; font-size:19px; margin-bottom:12px; text-align:center; }
+  .campo{ width:100%; padding:16px 18px; border-radius:13px; border:1.5px solid rgba(233,195,90,.45);
+    background:rgba(0,0,0,.28); color:var(--texto); font-family:var(--sans); font-weight:700;
+    font-size:17px; text-align:center; }
+  .campo::placeholder{ color:#7f8ca3; font-weight:500; }
+  .campo:focus{ outline:none; border-color:var(--oro); }
+  .aviso{ color:var(--texto-suave); font-size:12.5px; text-align:center; margin-top:10px; line-height:1.45; }
+
+  .botao{ display:block; width:100%; border:0; cursor:pointer; font-family:var(--round); font-weight:700;
+    font-size:17px; text-transform:uppercase; color:#06224a; padding:17px 20px; border-radius:14px;
+    background:linear-gradient(180deg,var(--oro-claro),var(--oro) 55%,var(--oro-apagado));
+    box-shadow:0 10px 24px rgba(233,195,90,.3), inset 0 1px 0 rgba(255,255,255,.5);
+    transition:transform .12s ease; text-decoration:none; text-align:center; }
+  .botao:active{ transform:translateY(2px) scale(.99); }
+  .botao:disabled{ background:linear-gradient(180deg,#3b4a63,#27344a); color:#8ea0bb; box-shadow:none; cursor:default; }
+
+  .bonus{ text-align:center; border:1.5px dashed rgba(233,195,90,.5); border-radius:14px;
+    padding:14px; margin-bottom:22px; background:rgba(233,195,90,.06); }
+  .bonus b{ color:var(--oro); font-family:var(--round); font-weight:600; font-size:17px; display:block; margin-bottom:3px; }
+  .bonus i{ font-style:normal; color:var(--texto-suave); font-size:13.5px; }
+
+  #salida{ display:none; }
+  .lista-cert{ display:flex; flex-direction:column; gap:20px; margin-bottom:22px; }
+  .item{ border:1.5px solid rgba(233,195,90,.3); border-radius:16px; padding:12px; background:rgba(255,255,255,.04); }
+  .cert{ position:relative; border-radius:8px; overflow:hidden; }
+  .cert img{ width:100%; display:block; }
+  .cert-nombre{ position:absolute; left:50%; transform:translate(-50%,-50%); text-align:center;
+    line-height:1; white-space:nowrap; text-transform:uppercase; }
+  .pie-item{ display:flex; align-items:center; gap:10px; margin-top:11px; }
+  .pie-item .nom{ flex:1; font-size:13px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--oro); }
+  .btn-bajar{ flex:none; cursor:pointer; border:1.5px solid rgba(233,195,90,.5); background:rgba(233,195,90,.1);
+    color:var(--texto); font-family:var(--sans); font-weight:700; font-size:13.5px; padding:10px 16px; border-radius:10px; }
+  .btn-bajar:hover{ background:rgba(233,195,90,.2); }
+
+  .ayuda{ border-top:1px solid rgba(233,195,90,.2); padding-top:22px; margin-top:28px; }
+  .ayuda h3{ font-family:var(--round); font-weight:600; font-size:18px; margin-bottom:12px; }
+  .ayuda ul{ list-style:none; }
+  .ayuda li{ display:flex; gap:10px; align-items:flex-start; font-size:14px; line-height:1.5;
+    color:var(--texto-suave); margin-bottom:9px; }
+  .ayuda li::before{ content:"•"; color:var(--oro); font-weight:900; flex:none; }
+  .pie{ text-align:center; color:#6b7890; font-size:11px; line-height:1.5; margin-top:28px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <img class="escudo" src="images/escudo.png" alt="" />
+  <p class="tag">Compra confirmada</p>
+  <h1>¡Gracias, <span>Xeneize</span>!</h1>
+  <p class="bajada">Escribí tu nombre tal cual querés que aparezca y descargá tus certificados en alta calidad, sin marca de agua.</p>
+
+  <div class="bonus">
+    <b>🎁 Pagaste 1, te llevás los 5</b>
+    <i>Los cinco modelos, todos con tu nombre.</i>
+  </div>
+
+  <div class="caja">
+    <h2>¿Qué nombre ponemos?</h2>
+    <input class="campo" id="nombre" type="text" maxlength="24" placeholder="Escribí tu nombre" autocomplete="name" />
+    <p class="aviso">Se escribe tal cual lo pongas. Podés cambiarlo y generar de nuevo las veces que quieras.</p>
+    <button class="botao" style="margin-top:14px" id="btn-generar">GENERAR MIS CERTIFICADOS</button>
+  </div>
+
+  <div id="salida">
+    <button class="botao" id="btn-todos" style="margin-bottom:22px">⬇️ DESCARGAR LOS 5</button>
+    <div class="lista-cert" id="lista"></div>
+    <button class="botao" id="btn-todos2">⬇️ DESCARGAR LOS 5</button>
+
+    <div class="ayuda">
+      <h3>Para imprimirlo lindo</h3>
+      <ul>
+        <li>Los archivos son <b>JPG horizontales</b> en alta: andan para imprimir en casa o en una imprenta.</li>
+        <li>En la imprenta pedí <b>papel ilustración o foto, de 200 g o más</b>. Da el aspecto de diploma de verdad.</li>
+        <li>Al imprimir elegí <b>"ajustar a la página"</b> y orientación <b>horizontal</b>, así no se recorta el marco.</li>
+        <li>Si lo vas a enmarcar, un marco <b>A4 horizontal</b> le queda perfecto.</li>
+        <li>¿Se te perdió un archivo? Volvé a esta página cuando quieras y generalos de nuevo.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="pie">Producto de fans para fans · sin vínculo oficial con el club.<br/>© 2026 — hecho con pasión azul y oro.</p>
+</div>
+
+<script>
+/* ===================== MODELOS =====================
+   Mismas coordenadas que el quiz. y/bw/size van en % de la imagen,
+   así funcionan igual en cualquier resolución.                      */
+const MODELOS=[
+  { id:"vintage", nom:"Vintage",   img:"images/cert-vintage.jpg", hd:"images/hd-vintage.jpg", y:61.8, bw:62, size:6.2, col:"#14284c", family:"Montserrat",        weight:800, serif:false },
+  { id:"crema",   nom:"Clásico",   img:"images/cert-crema.jpg",   hd:"images/hd-crema.jpg",   y:59.2, bw:59, size:6.0, col:"#15305e", family:"Playfair Display", weight:900, serif:true  },
+  { id:"estadio", nom:"Bombonera", img:"images/cert-estadio.jpg", hd:"images/hd-estadio.jpg", y:58.1, bw:52, size:5.8, col:"#13284d", family:"Montserrat",        weight:800, serif:false },
+  { id:"navy",    nom:"Dorado",    img:"images/cert-navy.jpg",    hd:"images/hd-navy.jpg",    y:62.6, bw:61, size:5.8, col:"#0d2149", family:"Playfair Display", weight:900, serif:true  },
+  { id:"bulldog", nom:"Mascota",   img:"images/cert-bulldog.jpg", hd:"images/hd-bulldog.jpg", y:57.0, bw:44, size:5.2, col:"#14284c", family:"Playfair Display", weight:900, serif:true  },
+];
+
+let nombre="";
+const esc=s=>String(s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
+
+/* si el checkout manda el nombre en la URL (?n=Juan), lo dejamos puesto */
+const urlN=new URLSearchParams(location.search).get('n');
+if(urlN) document.getElementById('nombre').value=urlN.slice(0,24);
+
+/* ---------- escribe el nombre sobre un certificado ---------- */
+function aplicarNombre(wrap,m){
+  const el=wrap.querySelector('.cert-nombre');
+  el.textContent=nombre.toUpperCase();
+  el.style.top=m.y+'%'; el.style.width=m.bw+'%'; el.style.color=m.col;
+  el.style.fontFamily=`'${m.family}', ${m.serif?'serif':'sans-serif'}`;
+  el.style.fontWeight=m.weight;
+  const fit=()=>{ const W=wrap.clientWidth||wrap.getBoundingClientRect().width||400;
+    let px=W*m.size/100; el.style.fontSize=px+'px';
+    let g=0; while(el.scrollWidth>el.clientWidth+1 && px>5 && g<90){ px-=Math.max(.5,px*.04); el.style.fontSize=px+'px'; g++; } };
+  fit(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
+}
+
+/* ---------- arma la lista con los 4 ---------- */
+function generar(){
+  const v=document.getElementById('nombre').value.trim();
+  if(!v){ document.getElementById('nombre').focus(); return; }
+  nombre=v;
+  const lista=document.getElementById('lista'); lista.innerHTML="";
+  MODELOS.forEach(m=>{
+    const d=document.createElement('div'); d.className='item';
+    d.innerHTML=`<div class="cert"><img src="${m.img}" alt="Certificado ${m.nom} de ${esc(nombre)}"><div class="cert-nombre"></div></div>
+      <div class="pie-item"><span class="nom">${m.nom}</span>
+      <button class="btn-bajar">⬇️ Descargar</button></div>`;
+    lista.appendChild(d);
+    aplicarNombre(d.querySelector('.cert'),m);
+    d.querySelector('.btn-bajar').onclick=()=>bajar(m);
+  });
+  document.getElementById('salida').style.display='block';
+  document.getElementById('salida').scrollIntoView({behavior:'smooth'});
+}
+
+/* ---------- genera el archivo en alta y lo descarga ---------- */
+function bajar(m){
+  return new Promise(res=>{
+    const img=new Image(); img.crossOrigin='anonymous';
+    img.onload=()=>{
+      const cv=document.createElement('canvas');
+      cv.width=img.naturalWidth; cv.height=img.naturalHeight;
+      const ctx=cv.getContext('2d'); ctx.drawImage(img,0,0);
+      const txt=nombre.toUpperCase(), fam=`'${m.family}', ${m.serif?'serif':'sans-serif'}`;
+      let px=cv.width*m.size/100;
+      ctx.fillStyle=m.col; ctx.textAlign='center'; ctx.textBaseline='middle';
+      const maxW=cv.width*m.bw/100;
+      ctx.font=`${m.weight} ${px}px ${fam}`;
+      while(ctx.measureText(txt).width>maxW && px>8){ px-=1; ctx.font=`${m.weight} ${px}px ${fam}`; }
+      ctx.fillText(txt, cv.width/2, cv.height*m.y/100);
+      const a=document.createElement('a');
+      a.download=`certificado-xeneize-${m.id}-${txt.toLowerCase().replace(/[^a-z0-9]+/g,'-')}.jpg`;
+      a.href=cv.toDataURL('image/jpeg',.95); a.click();
+      setTimeout(res,250);
+    };
+    img.onerror=()=>res();
+    img.src=m.hd||m.img;
+  });
+}
+
+/* los navegadores frenan descargas seguidas: las separamos un poco */
+async function bajarTodos(btn){
+  const txt=btn.textContent; btn.disabled=true;
+  for(let i=0;i<MODELOS.length;i++){
+    btn.textContent=`Descargando ${i+1} de ${MODELOS.length}…`;
+    await bajar(MODELOS[i]);
+    await new Promise(r=>setTimeout(r,500));
+  }
+  btn.textContent='✅ ¡Listo! Mirá tu carpeta de descargas';
+  setTimeout(()=>{ btn.textContent=txt; btn.disabled=false; },3500);
+}
+
+document.getElementById('btn-generar').onclick=generar;
+document.getElementById('nombre').addEventListener('keydown',e=>{ if(e.key==='Enter') generar(); });
+document.getElementById('btn-todos').onclick =e=>bajarTodos(e.currentTarget);
+document.getElementById('btn-todos2').onclick=e=>bajarTodos(e.currentTarget);
+/* si vino el nombre por la URL, ya lo generamos solo */
+if(urlN) generar();
+
+/* PIXEL: si querés marcar la conversión, pegá acá tu script de pixel. */
+</script>
+</body>
+</html>

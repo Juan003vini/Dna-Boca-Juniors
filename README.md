@@ -12,7 +12,8 @@ Site de uma página só, sem build e sem dependência. É só HTML, CSS e JavaSc
 
 ```
 .
-├── index.html        página inteira (HTML + CSS + JS)
+├── index.html        quiz (página inteira: HTML + CSS + JS)
+├── gracias.html      página de entrega pós-compra
 ├── images/           imagens do funil
 │   ├── campeon.png       foto da pergunta 1
 │   ├── momento.png       foto da pergunta 2
@@ -21,7 +22,9 @@ Site de uma página só, sem build e sem dependência. É só HTML, CSS e JavaSc
 │   ├── penal-der.jpg     pênalti — goleiro voando pra direita
 │   ├── pelota.png        bola recortada (anima no chute)
 │   ├── escudo.png        escudo do clube (tela de resultado)
-│   ├── cert-*.jpg        4 certificados limpos (onde o nome é escrito)
+│   ├── cert-*.jpg        5 certificados para preview na tela (1100px)
+│   ├── hd-*.jpg          os mesmos para impressão (3600px = 30cm a 300dpi)
+│   ├── mock-*.jpg        4 com "TU NOMBRE AQUÍ", para o leque da capa
 │   └── mock-*.jpg        4 certificados com "TU NOMBRE AQUÍ" (leque da capa)
 ├── audio/
 │   └── fondo.mp3         música de fundo (toca no primeiro toque)
@@ -96,6 +99,25 @@ arquivo de áudio.
 O botão 🔊 (na capa e no topo das outras telas) liga e desliga tudo de uma vez.
 
 ---
+
+## Página de entrega (`gracias.html`)
+
+É para onde o checkout manda a pessoa **depois de pagar**. Lá ela digita o nome e
+baixa os **5 certificados** em alta, sem marca d'água. Pagou 1, leva os 5.
+
+Não precisa de servidor: a imagem é montada no navegador dela.
+
+**Para ligar:**
+
+1. No checkout (Hotmart, Cakto), configure a URL de obrigado para
+   `https://SEU-SITE.vercel.app/gracias.html`
+2. Coloque esse mesmo link no e-mail de compra e na área de membros,
+   para quem fechar a aba
+
+**Levando o nome junto:** se a URL receber `?n=Juan`, a página já preenche e gera
+sozinha. Ex.: `gracias.html?n=Juan`
+
+A página tem `noindex`, então não aparece no Google.
 
 ## Subir no Vercel
 

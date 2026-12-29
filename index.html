@@ -146,6 +146,7 @@
     background:rgba(255,255,255,.04); transition:border-color .15s, background .15s, transform .1s; }
   .modelo:active{ transform:scale(.985); }
   .modelo.sel{ border-color:var(--oro); background:rgba(233,195,90,.16); }
+  .modelo:nth-child(5){ grid-column:span 2; }
   .modelo .cert-real{ border-radius:5px; box-shadow:none; }
   .modelo .mt{ font-size:10px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--texto-suave); margin-top:7px; }
   .modelo.sel .mt{ color:var(--oro); }
@@ -279,7 +280,7 @@
       <h3>¿Qué nombre querés poner en tu certificado?</h3>
       <input class="campo" id="input-nombre" type="text" maxlength="24" placeholder="Escribí tu nombre" autocomplete="given-name" />
       <button class="botao brilho" style="margin-top:14px" onclick="generar()">VER MI CERTIFICADO <span class="seta">→</span></button>
-      <p class="ok">✓ 4 modelos exclusivos para elegir en el próximo paso.</p>
+      <p class="ok">✓ 5 modelos exclusivos para elegir en el próximo paso.</p>
     </div>
   </section>
 
@@ -287,7 +288,7 @@
   <section class="pantalla" id="p-certificado">
     <p class="res-tag">Tu certificado · <span id="cert-perfil"></span></p>
     <h2 class="titulo-elegir">Elegí tu certificado</h2>
-    <p class="sub-elegir">Tocá el modelo que más te guste.<br/>Tu nombre ya está puesto en los cuatro.</p>
+    <p class="sub-elegir">Tocá el modelo que más te guste.<br/>Tu nombre ya está puesto en los cinco.</p>
     <div class="cert-box" id="cert-box"></div>
     <div class="modelos" id="modelos"></div>
     <div class="barra-cta">
@@ -504,10 +505,11 @@ function generar(){
    size = tamaño de letra (% del ancho) · col = color del nombre.
    Si en algún modelo el nombre queda alto/bajo o grande, tocá estos números. */
 const MODELOS=[
-  { id:"vintage", nom:"Vintage",   img:"images/cert-vintage.jpg", y:62.7, bw:61.7, size:6.2, col:"#14284c", family:"Montserrat",        weight:800, serif:false },
-  { id:"crema",   nom:"Clásico",   img:"images/cert-crema.jpg",   y:59.9, bw:58.8, size:6.0, col:"#15305e", family:"Playfair Display", weight:900, serif:true  },
-  { id:"estadio", nom:"Bombonera", img:"images/cert-estadio.jpg", y:59.0, bw:52.3, size:5.8, col:"#13284d", family:"Montserrat",        weight:800, serif:false },
-  { id:"navy",    nom:"Dorado",    img:"images/cert-navy.jpg",    y:62.8, bw:60.7, size:5.8, col:"#0d2149", family:"Playfair Display", weight:900, serif:true  },
+  { id:"vintage", nom:"Vintage",   img:"images/cert-vintage.jpg", hd:"images/hd-vintage.jpg", y:61.8, bw:62, size:6.2, col:"#14284c", family:"Montserrat",        weight:800, serif:false },
+  { id:"crema",   nom:"Clásico",   img:"images/cert-crema.jpg",   hd:"images/hd-crema.jpg",   y:59.2, bw:59, size:6.0, col:"#15305e", family:"Playfair Display", weight:900, serif:true  },
+  { id:"estadio", nom:"Bombonera", img:"images/cert-estadio.jpg", hd:"images/hd-estadio.jpg", y:58.1, bw:52, size:5.8, col:"#13284d", family:"Montserrat",        weight:800, serif:false },
+  { id:"navy",    nom:"Dorado",    img:"images/cert-navy.jpg",    hd:"images/hd-navy.jpg",    y:62.6, bw:61, size:5.8, col:"#0d2149", family:"Playfair Display", weight:900, serif:true  },
+  { id:"bulldog", nom:"Mascota",   img:"images/cert-bulldog.jpg", hd:"images/hd-bulldog.jpg", y:57.0, bw:44, size:5.2, col:"#14284c", family:"Playfair Display", weight:900, serif:true  },
 ];
 
 /* escribe el nombre dentro de un certificado ya renderizado */
