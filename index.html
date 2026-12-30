@@ -21,7 +21,7 @@ function px(evento,dados){ try{ if(window.fbq) fbq('trackCustom',evento,dados||{
 <noscript><img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=2655879074858978&ev=PageView&noscript=1" alt="" /></noscript>
 <!-- fim Meta Pixel -->
- 
+
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Montserrat:wght@600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -47,13 +47,13 @@ src="https://www.facebook.com/tr?id=2655879074858978&ev=PageView&noscript=1" alt
   }
   .wrap{ width:100%; max-width:460px; margin:0 auto; min-height:100dvh; padding:20px 18px 40px; display:flex; flex-direction:column; position:relative; }
   .confete{ position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:80; }
- 
+
   .pantalla{ display:none; flex:1; flex-direction:column; animation:aparecer .45s ease both; }
   .pantalla.activa{ display:flex; }
   @keyframes aparecer{ from{opacity:0; transform:translateY(12px);} to{opacity:1; transform:none;} }
   .stg{ opacity:0; transform:translateY(16px); animation:subir .6s cubic-bezier(.2,.7,.2,1) forwards; animation-delay:calc(var(--i)*.09s); }
   @keyframes subir{ to{ opacity:1; transform:none; } }
- 
+
   /* ---------- top bar preguntas ---------- */
   .topbar{ display:flex; align-items:center; gap:12px; margin-bottom:16px; }
   .tb-btn{ flex:none; width:46px; height:46px; border-radius:13px; border:1.5px solid rgba(233,195,90,.4);
@@ -64,7 +64,7 @@ src="https://www.facebook.com/tr?id=2655879074858978&ev=PageView&noscript=1" alt
   .tb-paso{ font-family:var(--sans); font-weight:800; font-size:13px; letter-spacing:.06em; color:var(--texto); margin-bottom:7px; }
   .barra{ height:7px; border-radius:99px; background:rgba(255,255,255,.12); overflow:hidden; }
   .barra > i{ display:block; height:100%; width:0; border-radius:99px; background:linear-gradient(90deg,var(--azul),var(--oro)); transition:width .4s ease; }
- 
+
   /* ---------- entrada ---------- */
   .son-flot{ position:absolute; top:14px; right:16px; z-index:30; width:42px; height:42px; border-radius:50%;
     border:1.5px solid rgba(233,195,90,.4); background:rgba(255,255,255,.06); color:var(--oro);
@@ -78,7 +78,7 @@ src="https://www.facebook.com/tr?id=2655879074858978&ev=PageView&noscript=1" alt
   .frase-forte{ text-align:center; font-family:var(--sans); font-weight:800; font-size:clamp(18px,5.2vw,22px); line-height:1.35; margin:16px 6px 2px; }
   .texto{ text-align:center; color:var(--texto-suave); font-size:15px; line-height:1.55; margin:0 4px; }
   .texto b{ color:var(--texto); font-weight:800; }
- 
+
   .abanico{ position:relative; height:clamp(205px,56vw,252px); margin:16px -14px 18px; overflow:hidden; }
   .cert-card{ position:absolute; left:50%; top:50%; width:var(--w); aspect-ratio:3/2; object-fit:cover; border-radius:7px;
     transform:translate(-50%,-50%) translate(var(--x),var(--y)) rotate(var(--r)); z-index:var(--z);
@@ -87,7 +87,7 @@ src="https://www.facebook.com/tr?id=2655879074858978&ev=PageView&noscript=1" alt
     0%,100%{ transform:translate(-50%,-50%) translate(var(--x),var(--y)) rotate(var(--r)); }
     50%{ transform:translate(-50%,-50%) translate(var(--x),calc(var(--y) - 10px)) rotate(var(--r)); } }
   .cert-card.op{ filter:brightness(.9); }
- 
+
   .botao{ display:block; width:100%; border:0; cursor:pointer; font-family:var(--round); font-weight:700; font-size:19px;
     letter-spacing:.01em; text-transform:uppercase; color:#06224a; padding:19px 22px; border-radius:16px;
     background:linear-gradient(180deg,var(--oro-claro),var(--oro) 55%,var(--oro-apagado));
@@ -101,7 +101,7 @@ src="https://www.facebook.com/tr?id=2655879074858978&ev=PageView&noscript=1" alt
   @keyframes brilho{ 0%,70%{ left:-60%; } 100%{ left:140%; } }
   .nota{ text-align:center; color:var(--texto-suave); font-size:12.5px; margin-top:12px; }
   .empuja{ flex:1; min-height:14px; }
- 
+
   /* ---------- preguntas ---------- */
   .pregunta{ font-family:var(--round); font-weight:700; font-size:clamp(25px,7.4vw,32px); line-height:1.12; text-align:center; margin-bottom:8px; }
   .subpreg{ text-align:center; color:var(--oro); font-weight:800; font-size:14.5px; margin-bottom:16px; }
@@ -117,7 +117,7 @@ src="https://www.facebook.com/tr?id=2655879074858978&ev=PageView&noscript=1" alt
   .opcion.sel{ border-color:var(--oro); background:rgba(233,195,90,.16); }
   .opcion.sel .radio{ background:var(--oro); box-shadow:inset 0 0 0 3px var(--azul-noche); }
   .pie-preg{ text-align:center; color:var(--texto-suave); font-weight:700; font-size:13px; margin-top:16px; }
- 
+
   /* ---------- revelando (loader + gif rápido) ---------- */
   .reveal-tag{ text-align:center; letter-spacing:.26em; font-size:12px; font-weight:800; color:var(--oro); text-transform:uppercase; margin-bottom:20px; }
   .reveal-card{ position:relative; width:230px; max-width:72vw; aspect-ratio:3/4; margin:0 auto 18px; border-radius:16px; overflow:hidden;
@@ -127,7 +127,7 @@ src="https://www.facebook.com/tr?id=2655879074858978&ev=PageView&noscript=1" alt
     transform:translateX(-120%); }
   .reveal-pct{ text-align:center; font-family:var(--round); font-weight:700; font-size:54px; line-height:1; color:var(--texto); }
   .reveal-sub{ text-align:center; color:var(--texto-suave); font-size:15px; margin-top:6px; font-weight:700; }
- 
+
   /* ---------- resultado (perfil) ---------- */
   .emblema{ width:124px; margin:0 auto 14px; }
   .emblema img{ width:100%; height:auto; display:block; filter:drop-shadow(0 7px 16px rgba(0,0,0,.5)); }
@@ -148,7 +148,7 @@ src="https://www.facebook.com/tr?id=2655879074858978&ev=PageView&noscript=1" alt
   .campo::placeholder{ color:#7f8ca3; font-weight:500; }
   .campo:focus{ outline:none; border-color:var(--oro); }
   .caja-nombre .ok{ color:var(--oro); font-size:13px; font-weight:700; line-height:1.4; margin-top:12px; }
- 
+
   /* ---------- certificado final ---------- */
   .res-tag{ text-align:center; font-size:11px; font-weight:800; letter-spacing:.24em; color:var(--oro); text-transform:uppercase; margin-bottom:12px; }
   .cert-box{ margin:0 auto 16px; width:100%; }
@@ -169,24 +169,24 @@ src="https://www.facebook.com/tr?id=2655879074858978&ev=PageView&noscript=1" alt
   .btn-sec{ display:flex; align-items:center; justify-content:center; gap:9px; cursor:pointer; border:1.5px solid rgba(233,195,90,.45);
     background:rgba(255,255,255,.04); color:var(--texto); font-family:var(--sans); font-weight:700; font-size:15px; padding:15px; border-radius:13px; text-decoration:none; transition:background .15s; }
   .btn-sec:hover{ background:rgba(233,195,90,.1); }
- 
+
   /* ---------- marca de agua PREVIA ---------- */
   .marca{ position:absolute; inset:0; pointer-events:none; background-repeat:repeat;
     background-size:30% auto; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='110'%3E%3Ctext x='95' y='62' font-family='Montserrat,Arial,sans-serif' font-size='21' font-weight='800' fill='rgba(255,255,255,0.72)' stroke='rgba(5,16,44,0.66)' stroke-width='1.6' text-anchor='middle' transform='rotate(-24 95 62)'%3EPREVIA%3C/text%3E%3C/svg%3E"); }
- 
+
   /* ---------- aviso de toque ---------- */
   .aviso-toca{ margin:14px 0 2px; text-align:center; font-family:var(--sans); font-weight:600;
     font-size:.82rem; letter-spacing:.02em; color:rgba(255,255,255,.62); }
   .dedito{ display:inline-block; margin-right:6px; animation:sube 1.25s ease-in-out infinite; }
   @keyframes sube{ 0%,100%{ transform:translateY(3px); } 50%{ transform:translateY(-5px); } }
   @media (prefers-reduced-motion:reduce){ .dedito{ animation:none; } }
- 
+
   /* ---------- barra fija de continuar ---------- */
   .barra-cta{ position:sticky; bottom:10px; margin-top:18px; z-index:20; }
   .botao:disabled{ background:linear-gradient(180deg,#3b4a63,#27344a); color:#8ea0bb; box-shadow:none; cursor:default; }
   .botao:disabled::after{ display:none; }
   .botao.chico{ font-size:16px; padding:17px 16px; }
- 
+
   /* ---------- modales ---------- */
   .modal{ position:fixed; inset:0; z-index:90; display:none; align-items:center; justify-content:center;
     padding:18px; background:rgba(3,12,26,.82); backdrop-filter:blur(3px); }
@@ -214,7 +214,7 @@ src="https://www.facebook.com/tr?id=2655879074858978&ev=PageView&noscript=1" alt
   .premio .pi{ font-size:24px; flex:none; }
   .premio b{ display:block; font-size:16px; }
   .premio i{ font-style:normal; font-size:12.5px; color:var(--texto-suave); line-height:1.35; }
- 
+
   /* ---------- pagina de oferta ---------- */
   .of-tit{ text-align:center; font-family:var(--round); font-weight:700; font-size:clamp(25px,7.6vw,32px);
     color:var(--oro); margin:16px 0 2px; }
@@ -243,7 +243,7 @@ src="https://www.facebook.com/tr?id=2655879074858978&ev=PageView&noscript=1" alt
 <body>
 <canvas class="confete" aria-hidden="true"></canvas>
 <div class="wrap">
- 
+
   <!-- ===== 1. ENTRADA ===== -->
   <audio id="musica" src="audio/fondo.mp3" loop autoplay muted playsinline preload="auto"></audio>
   <section class="pantalla activa" id="p-entrada">
@@ -261,7 +261,7 @@ src="https://www.facebook.com/tr?id=2655879074858978&ev=PageView&noscript=1" alt
     <div class="stg" style="--i:5;margin-top:22px"><button class="botao brilho" onclick="irAPreguntas()">HACER EL TEST GRATIS <span class="seta">→</span></button></div>
     <p class="stg nota" style="--i:6">⏱️ 3 preguntas · menos de 1 minuto</p>
   </section>
- 
+
   <!-- ===== 2. PREGUNTAS ===== -->
   <section class="pantalla" id="p-preguntas">
     <div class="topbar">
@@ -277,7 +277,7 @@ src="https://www.facebook.com/tr?id=2655879074858978&ev=PageView&noscript=1" alt
     <p class="pie-preg" id="pie-preg"></p>
     <div class="empuja"></div>
   </section>
- 
+
   <!-- ===== 3. REVELANDO ===== -->
   <section class="pantalla" id="p-revelando">
     <div style="margin:auto 0; width:100%">
@@ -291,7 +291,7 @@ src="https://www.facebook.com/tr?id=2655879074858978&ev=PageView&noscript=1" alt
       <p class="reveal-sub" id="reveal-sub">Midiendo tu aguante…</p>
     </div>
   </section>
- 
+
   <!-- ===== 4. RESULTADO (perfil + nombre) ===== -->
   <section class="pantalla" id="p-resultado">
     <div class="emblema" id="emblema"></div>
@@ -306,7 +306,7 @@ src="https://www.facebook.com/tr?id=2655879074858978&ev=PageView&noscript=1" alt
       <p class="ok">✓ 4 modelos exclusivos para elegir en el próximo paso.</p>
     </div>
   </section>
- 
+
   <!-- ===== 5. CERTIFICADO ===== -->
   <section class="pantalla" id="p-certificado">
     <p class="res-tag">Tu certificado · <span id="cert-perfil"></span></p>
@@ -319,8 +319,8 @@ src="https://www.facebook.com/tr?id=2655879074858978&ev=PageView&noscript=1" alt
     </div>
     <p class="pie">Producto de fans para fans · sin vínculo oficial con el club.<br/>© 2026 — hecho con pasión azul y oro.</p>
   </section>
- 
- 
+
+
   <!-- ===== 6. OFERTA ===== -->
   <section class="pantalla" id="p-oferta">
     <div class="topbar">
@@ -352,7 +352,7 @@ src="https://www.facebook.com/tr?id=2655879074858978&ev=PageView&noscript=1" alt
     <p class="pie">Producto de fans para fans · sin vínculo oficial con el club.</p>
   </section>
 </div>
- 
+
 <div class="modal" id="modal-penal">
   <div class="modal-caja penal">
     <div class="penal-wrap" id="penal-wrap">
@@ -368,7 +368,7 @@ src="https://www.facebook.com/tr?id=2655879074858978&ev=PageView&noscript=1" alt
     </div>
   </div>
 </div>
- 
+
 <div class="modal" id="modal-premio">
   <div class="modal-caja">
     <h3 class="m-tit">🎉 <b class="oro">¡GOLAZO!</b></h3>
@@ -378,7 +378,7 @@ src="https://www.facebook.com/tr?id=2655879074858978&ev=PageView&noscript=1" alt
     <button class="botao brilho chico" style="margin-top:14px" onclick="irAOferta()">RESCATAR MI PREMIO 🎁</button>
   </div>
 </div>
- 
+
 <script>
 /* ===================== CONFIG — Juan, editá acá ===================== */
 const CONFIG = {
@@ -394,7 +394,7 @@ const CONFIG = {
   arqueroDer  : "images/penal-der.jpg"    // arquero vuela a la DERECHA
 };
 /* PIXEL/UTMify: pegá tu <script> de pixel antes de </body>, igual que en tu página de Flamengo. */
- 
+
 /* ===================== PREGUNTAS ===================== */
 const PREGUNTAS = [
   { q:"¿Cómo nació tu pasión por Boca?", sub:"Toda gran pasión tiene una historia.", img:"images/campeon.jpg",
@@ -420,7 +420,7 @@ const PREGUNTAS = [
       { t:"Boca, mi vida, mi historia, mi amor.",           ic:"🏆", p:"ley",  card:"Boca es Todo" },
     ] },
 ];
- 
+
 const PERFILES = {
   cuna:{ nombre:"Hincha de Cuna", sub:"de cuna", pct:99, tipo:"CLÁSICO",
     desc:'El azul y oro corre por tu sangre desde la cuna. En las malas te la bancaste y nunca soltaste la camiseta. Tu lema es <b>"una vez Xeneize, siempre Xeneize".</b>' },
@@ -429,21 +429,21 @@ const PERFILES = {
   alma:{ nombre:"Xeneize de Alma", sub:"de alma", pct:98, tipo:"DE ALMA",
     desc:'Lo tuyo es sentimiento puro. Vivís cada partido como una final y nunca dejás de creer. <b>Boca no se explica, se lleva en el alma.</b>' },
 };
- 
+
 /* ===================== NAVEGACIÓN ===================== */
 let actual=0, nombre="", sonido=true, cat=null, reloj=null;
 const respuestas=[], cards=[];
- 
+
 function mostrar(id){ document.querySelectorAll('.pantalla').forEach(s=>s.classList.remove('activa'));
   document.getElementById(id).classList.add('activa'); window.scrollTo({top:0,behavior:'smooth'}); }
- 
+
 function irAPreguntas(){ px('QuizInicio'); musicaOn(); actual=0; respuestas.length=0; cards.length=0; pintarPregunta(); mostrar('p-preguntas'); }
- 
+
 function volver(){
   if(actual===0){ mostrar('p-entrada'); return; }
   actual--; respuestas.pop(); cards.pop(); pintarPregunta();
 }
- 
+
 function pintarPregunta(){
   const d=PREGUNTAS[actual];
   document.getElementById('barra-prog').style.width=(actual/PREGUNTAS.length*100)+"%";
@@ -458,7 +458,7 @@ function pintarPregunta(){
     b.innerHTML=`<span class="ic">${o.ic}</span><span>${o.t}</span><span class="radio"></span>`;
     b.onclick=()=>elegir(o,b); box.appendChild(b); });
 }
- 
+
 function elegir(o,el){
   click();
   el.classList.add('sel');
@@ -468,10 +468,10 @@ function elegir(o,el){
     else { document.getElementById('barra-prog').style.width="100%"; revelar(); }
   },240);
 }
- 
+
 function perfilGanador(){ const c={cuna:0,ley:0,alma:0}; respuestas.forEach(r=>c[r]++);
   return ["ley","alma","cuna"].reduce((m,k)=>c[k]>c[m]?k:m,"ley"); }
- 
+
 /* ===================== REVELANDO (gif rápido) ===================== */
 function revelar(){
   mostrar('p-revelando');
@@ -491,7 +491,7 @@ function revelar(){
     if(k<1) requestAnimationFrame(sube); })();
   setTimeout(()=>{ clearInterval(flick); clearInterval(flashLoop); cheer(); pintarResultado(P); },2500);
 }
- 
+
 /* ===================== RESULTADO (perfil + nombre) ===================== */
 function pintarResultado(P){
   document.getElementById('emblema').innerHTML='<img src="images/escudo.png" alt=""/>';
@@ -506,7 +506,7 @@ function pintarResultado(P){
   mostrar('p-resultado');
   setTimeout(()=>document.getElementById('input-nombre').focus(),300);
 }
- 
+
 function generar(){
   const v=document.getElementById('input-nombre').value.trim();
   if(!v){ document.getElementById('input-nombre').focus(); return; }
@@ -521,7 +521,7 @@ function generar(){
   actualizarCTA();
   lanzarConfete();
 }
- 
+
 /* ===================== MODELOS DE CERTIFICADO ===================== */
 /* Cada modelo: imagen real + dónde va el nombre (y% alto, bw% ancho máx, size% del ancho, color, fuente).
    Si algún nombre queda corrido, ajustá y/bw/size de ese modelo. */
@@ -529,12 +529,12 @@ function generar(){
    size = tamaño de letra (% del ancho) · col = color del nombre.
    Si en algún modelo el nombre queda alto/bajo o grande, tocá estos números. */
 const MODELOS=[
-  { id:"campeon",   nom:"Campeón",   img:"images/cert-campeon.jpg",   hd:"images/hd-campeon.jpg",   y:52.2, bw:41, size:4.6, col:"#0a1733", family:"Montserrat",        weight:800, serif:false },
+  { id:"campeon",   nom:"Campeón",   img:"images/cert-campeon.jpg",   hd:"images/hd-campeon.jpg",   y:52.5, bw:41, size:4.6, col:"#0a1733", family:"Montserrat",        weight:800, serif:false },
   { id:"bostero",   nom:"Bostero",   img:"images/cert-bostero.jpg",   hd:"images/hd-bostero.jpg",   y:40.0, bw:41, size:4.6, col:"#091a38", family:"Playfair Display", weight:900, serif:true  },
   { id:"clasico",   nom:"Clásico",   img:"images/cert-clasico.jpg",   hd:"images/hd-clasico.jpg",   y:49.5, bw:58, size:5.0, col:"#060f2e", family:"Playfair Display", weight:900, serif:true  },
-  { id:"bombonera", nom:"Bombonera", img:"images/cert-bombonera.jpg", hd:"images/hd-bombonera.jpg", y:42.0, bw:46, size:4.6, col:"#0a1733", family:"Montserrat",        weight:800, serif:false },
+  { id:"bombonera", nom:"Bombonera", img:"images/cert-bombonera.jpg", hd:"images/hd-bombonera.jpg", y:47.1, bw:42, size:4.6, col:"#0a1733", family:"Montserrat",        weight:800, serif:false },
 ];
- 
+
 /* escribe el nombre dentro de un certificado ya renderizado */
 function aplicarNombre(wrap,m){
   const el=wrap.querySelector('.cert-nombre');
@@ -547,7 +547,7 @@ function aplicarNombre(wrap,m){
   fit(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
 }
 const certHTML=m=>`<div class="cert-real"><img src="${m.img}" alt="Certificado de ${esc(nombre)}"><div class="cert-nombre"></div><div class="marca"></div></div>`;
- 
+
 function pintarModelos(){
   const box=document.getElementById('modelos'); box.innerHTML="";
   MODELOS.forEach(m=>{ const d=document.createElement('div'); d.className='modelo'+(m.id===cat?' sel':'');
@@ -566,13 +566,13 @@ function actualizarCTA(){
   if(m){ b.disabled=false; b.innerHTML=`CONTINUAR CON ${m.nom.toUpperCase()} <span class="seta">→</span>`; }
   else { b.disabled=true; b.textContent='TOCÁ UN MODELO ARRIBA'; }
 }
- 
+
 /* ===================== PENAL ===================== */
 /* precarga las escenas del arquero, si existen */
 const BUZOS={};
 ['arqueroIzq','arqueroDer'].forEach(k=>{ const u=CONFIG[k]; if(!u) return;
   const i=new Image(); i.onload=()=>BUZOS[k]=u; i.src=u; });
- 
+
 function abrirPenal(){
   if(!cat) return;
   pateado=false;
@@ -602,7 +602,7 @@ function patear(tx,ty){
                    document.getElementById('modal-premio').classList.add('activa'); },1650);
   setTimeout(()=>ambiente(false),2600);
 }
- 
+
 /* ===================== OFERTA ===================== */
 function irAOferta(){
   px('OfertaVista',{modelo:cat});
@@ -628,7 +628,7 @@ function arrancarReloj(){
     el.textContent=`${mm}:${ss}`; if(s<=0){ clearInterval(reloj); return; } s--; };
   tic(); reloj=setInterval(tic,1000);
 }
- 
+
 /* ===================== CERTIFICADO SVG ===================== */
 function esc(s){ return String(s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c])); }
 function certificadoSVG(nom,P,M){
@@ -666,7 +666,7 @@ function certificadoSVG(nom,P,M){
   <text x="310" y="768" text-anchor="middle" fill="#8ba0bf" font-family="Montserrat,sans-serif" font-size="12" font-weight="600" letter-spacing="3">BUENOS AIRES · ARGENTINA · 2026</text>
 </svg>`;
 }
- 
+
 /* ===================== SONIDO — todo sintetizado en código =====================
    Sin samples ni música de terceros: bombo, palmas y murmullo de hinchada
    generados con osciladores y ruido. El patrón rítmico es propio.          */
@@ -686,7 +686,7 @@ function toggleSonido(){
   if(MASTER) MASTER.gain.setTargetAtTime(sonido?1:0, AC.currentTime, .05);
   if(MUS){ if(sonido){ MUS.muted=false; MUS.volume=CONFIG.volumenMusica; MUS.play().catch(()=>{}); } else MUS.pause(); }
 }
- 
+
 /* ---------- música de fondo ----------
    El navegador NO deja sonar audio antes de un toque. Truco: arranca en mudo
    (eso sí está permitido) y al primer gesto vuelve al inicio y se enciende. */
@@ -708,7 +708,7 @@ if(MUS){
   EVS.forEach(e=>document.addEventListener(e, musicaOn, {passive:true}));
   MUS.addEventListener('canplay', musicaOn);
 }
- 
+
 /* ruido rosa reutilizable: base del bombo, las palmas y el rugido */
 function ruido(seg){
   const c=ac(); if(!c) return null;
@@ -718,7 +718,7 @@ function ruido(seg){
   for(let i=0;i<n;i++){ const w=Math.random()*2-1; last=(last+.02*w)/1.02; d[i]=last*3.5; }
   return b;
 }
- 
+
 /* --- murmullo de hinchada --- */
 let AMB=null;
 function ambiente(on){
@@ -838,7 +838,7 @@ function cheer(){
     o.connect(g); g.connect(MASTER); o.start(t+i*.1); o.stop(t+i*.1+.6);
   });
 }
- 
+
 /* ===================== CONFETE ===================== */
 function lanzarConfete(){
   const cv=document.querySelector('.confete'), ctx=cv.getContext('2d'), dpr=window.devicePixelRatio||1;
@@ -850,9 +850,8 @@ function lanzarConfete(){
     ps.forEach(p=>{ p.y+=p.vy; p.x+=p.vx; p.a+=p.va; ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.a); ctx.fillStyle=p.c; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore(); });
     if(f<260) requestAnimationFrame(tick); else ctx.clearRect(0,0,innerWidth,innerHeight); })();
 }
- 
+
 document.getElementById('input-nombre').addEventListener('keydown',e=>{ if(e.key==='Enter') generar(); });
 </script>
 </body>
 </html>
- 
